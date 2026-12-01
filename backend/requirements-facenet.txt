@@ -1,0 +1,2 @@
+# facenet-pytorch pins an old torch; install WITHOUT dependencies so torch 2.6 stays
+facenet-pytorch==2.6.0

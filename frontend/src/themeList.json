@@ -1,0 +1,52 @@
+[
+ {
+  "id": "navy",
+  "label": "Institutional Navy",
+  "dark": false,
+  "swatches": [
+   "rgb(26 66 112)",
+   "rgb(57 128 208)",
+   "rgb(44 185 221)"
+  ]
+ },
+ {
+  "id": "emerald",
+  "label": "Emerald Campus",
+  "dark": false,
+  "swatches": [
+   "rgb(21 117 88)",
+   "rgb(47 218 167)",
+   "rgb(245 155 20)"
+  ]
+ },
+ {
+  "id": "indigo",
+  "label": "Royal Indigo",
+  "dark": false,
+  "swatches": [
+   "rgb(33 29 109)",
+   "rgb(69 62 204)",
+   "rgb(221 44 133)"
+  ]
+ },
+ {
+  "id": "crimson",
+  "label": "Crimson Scholar",
+  "dark": false,
+  "swatches": [
+   "rgb(112 26 40)",
+   "rgb(208 57 82)",
+   "rgb(240 169 25)"
+  ]
+ },
+ {
+  "id": "midnight",
+  "label": "Midnight",
+  "dark": true,
+  "swatches": [
+   "rgb(17 62 120)",
+   "rgb(41 120 224)",
+   "rgb(47 218 195)"
+  ]
+ }
+]
