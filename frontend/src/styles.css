@@ -270,9 +270,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .warn-box p { color: inherit; line-height: 1.55; font-size: 13.5px; }
 
 /* ---------- sign in ---------- */
-.login-wrap { min-height: 100%; display: grid; grid-template-columns: 1.05fr 1fr; }
+.login-wrap { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; }
 .login-side { position: relative; overflow: hidden; color: #d8e3f1; padding: 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; background: linear-gradient(150deg, rgb(var(--sidebar-from)), rgb(var(--brand-800)) 70%, rgb(var(--accent-700))); }
-.login-side > * { position: relative; z-index: 2; }
+.login-side > *:not(.blob) { position: relative; z-index: 2; }
+.login-side .blob { z-index: 1; }
 .login-side h2 { font-size: clamp(24px, 2.6vw, 32px); color: #fff; line-height: 1.2; font-weight: 700; max-width: 460px; letter-spacing: -.02em; }
 .login-side ul { padding: 0; margin: 18px 0 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: rgb(255 255 255 / .8); }
 .login-side li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }

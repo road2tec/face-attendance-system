@@ -9,17 +9,67 @@ Runs on localhost on a normal Windows laptop (CPU is enough). No face data leave
 **Admin** (users, structure, settings), **Teacher** (register student faces, run attendance, reports) and **Student** (own dashboard, self-marking with a session code + face + liveness).
 Five switchable colour themes (one dark). Details: `docs/THEMES_AND_PANELS.md`.
 
-## Quick start (Windows 10/11)
+## Setup on a new Windows 10/11 computer (step by step)
 
-Prerequisites: **Python 3.10**, **Node.js 18+**, **MongoDB Community 7.x** installed as a Windows service, Chrome or Edge, a webcam.
+**1. Install once** (skip what you already have):
+| Software | Version | Notes |
+|---|---|---|
+| Python | 3.10.x | python.org - tick **Add python.exe to PATH** |
+| Node.js | 18 or newer | nodejs.org (LTS) |
+| MongoDB Community Server | 7.x | mongodb.com - choose **Install as a Windows Service** (runs on `localhost:27017`) |
+| Git | any | git-scm.com |
+| Chrome or Edge + a webcam | - | camera works on `localhost` without HTTPS |
 
-1. Double-click `setup.bat` (once; ~10 min). It creates the venv, installs packages, generates `.env` with random secrets and the
-   initial **admin password (printed once)**, builds the UI, creates the database and downloads the model weights.
-2. Double-click `start.bat` → opens http://localhost:8000. Sign in with `admin@college.edu` and the printed password.
-3. First use: Departments & Classes → Subjects → Student Registration (tick consent) → Face Registration → Live Attendance.
+**2. Get the code and set it up** (open *Command Prompt* or *PowerShell*):
+```
+git clone https://github.com/<your-account>/face-attendance-system.git
+cd face-attendance-system
+setup.bat
+```
+`setup.bat` (about 10 minutes, needs internet once) creates the Python environment, installs packages, creates `.env` with fresh random secrets,
+builds the web UI, creates the database and downloads the face model weights (~110 MB).
 
-Back up `.env`: `BIOMETRIC_KEY` encrypts all stored face embeddings. Losing it makes registered faces unreadable.
-Development mode with hot reload: `start-dev.bat` (UI on :5173).
+**3. Start it**
+```
+start.bat
+```
+Open **http://localhost:8000** (the browser opens automatically after ~15 s; the first start loads the AI models).
+
+**4. First login (administrator)**
+
+| | |
+|---|---|
+| Email | `admin@college.edu` |
+| Password | `Admin@12345` |
+
+Change it immediately: *My Profile -> Change password*. (Both values live in `.env` as `ADMIN_EMAIL` / `ADMIN_PASSWORD`; they are only used when the database has no administrator yet.)
+
+**5. Create the other accounts and start working** (all inside the app)
+1. *Administration -> User Management -> Add user* -> role **Teacher** (give them an email + password).
+2. *Departments & Classes* -> add a department, then a class/division. *Subjects* -> add subjects for the class.
+3. Sign in as the teacher -> *Student Registration* -> fill details, tick consent -> **Start face registration** (follow the on-screen poses).
+   A **student login** is created automatically: the temporary password is shown once (reset later from the student profile).
+4. Teacher -> *Live Attendance* -> choose class + subject -> **Start attendance**. Optionally turn on **Student self-marking** and read out the 6-digit code.
+5. Student signs in (their registered email + temporary password) -> *Mark Attendance* -> enter the code -> look at the camera and follow the challenge.
+
+| Role | Sign-in | Can do |
+|---|---|---|
+| Admin | created by setup (above) | everything |
+| Teacher | created by admin | register faces, attendance, reports |
+| Student | created automatically at registration | own attendance + self-marking |
+
+**Useful commands**
+| Command | Purpose |
+|---|---|
+| `start.bat` | run the app (http://localhost:8000) |
+| `start-dev.bat` | development mode with hot reload (UI on :5173) |
+| `run-tests.bat` | backend tests (downloads the public LFW photo set once, ~200 MB) |
+| `cd frontend && npm test` | UI unit tests |
+| `backend\.venv\Scripts\python backend\scripts\init_db.py` | re-create indexes / check the database |
+| `net start MongoDB` (admin prompt) | start MongoDB if it is not running |
+
+**Updating later:** `git pull`, then `setup.bat` again (keeps your `.env` and data), then `start.bat`.
+Back up `.env`: `BIOMETRIC_KEY` encrypts all stored face profiles; without it registered faces cannot be read.
 
 ## How recognition works
 Webcam frame (browser) → OpenCV decode (BGR→RGB) → **MTCNN** detection + 5 landmarks → similarity-transform **alignment** to 160×160 →
